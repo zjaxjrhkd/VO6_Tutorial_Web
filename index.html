@@ -4,11 +4,58 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VO6 · 튜토리얼과 AI 대전</title>
-    <script type="module" crossorigin src="./assets/index-DdQa9wLU.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/react-PtPLXi5v.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cj61gBYa.css">
+    
+    
+    
   </head>
   <body>
     <div id="root"></div>
-  </body>
+    <small id="vo6-copyright">© 2026 VO6</small>
+  <template id="vo6-entry"><script type="module" crossorigin src="./assets/index-DWJzRlTn.js"></script>
+<link rel="modulepreload" crossorigin href="./assets/react-PtPLXi5v.js">
+<link rel="stylesheet" crossorigin href="./assets/index-BfkOvNav.css"></template>
+<script>// The protected HTML contains exactly one inert set of entry links.
+// Activate it in one document only. The outer page never starts a second game.
+(() => {
+	const links = document.querySelector("#vo6-entry");
+	const width = 1280, height = 720;
+	// Preserve one browsing context even when a PC window later becomes small.
+	const touch = navigator.maxTouchPoints > 0 && window.matchMedia("(pointer:coarse)").matches;
+	const frame = document.createElement("iframe");
+	frame.dataset.vo6Landscape = "";
+	frame.title = document.title;
+	frame.allowFullscreen = true;
+	frame.style.cssText = "display:block;position:fixed;border:0;transform-origin:0 0;background:#000";
+	const viewport = window.visualViewport;
+	function fit() {
+		const w = viewport?.width || window.innerWidth;
+		const h = viewport?.height || window.innerHeight;
+		if (w <= 0 || h <= 0) return;
+		const fitBoard = touch || w < width || h < height;
+		const innerW = fitBoard ? width : Math.floor(w);
+		const innerH = fitBoard ? height : Math.floor(h);
+		const scale = fitBoard ? Math.min(w / width, h / height) : 1;
+		if (frame.width !== String(innerW)) frame.width = String(innerW);
+		if (frame.height !== String(innerH)) frame.height = String(innerH);
+		frame.style.left = (w - innerW * scale) / 2 + (viewport?.offsetLeft || 0) + "px";
+		frame.style.top = (h - innerH * scale) / 2 + (viewport?.offsetTop || 0) + "px";
+		frame.style.transform = scale === 1 ? "none" : "scale(" + scale + ")";
+	}
+	// srcdoc inherits the parent's base URL and origin. The only markup copied
+	// is the validated entry links and the static game shell, never a query string.
+	const root = document.getElementById("root");
+	const credit = document.getElementById("vo6-copyright");
+	frame.srcdoc = "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\"><title>VO6</title>" + links.innerHTML + "</head><body>" + root.outerHTML + credit.outerHTML + "</body></html>";
+	document.documentElement.style.cssText = "background:#000;overflow:hidden";
+	document.body.style.cssText = "margin:0;background:#000;overflow:hidden";
+	fit();
+	document.body.replaceChildren(frame);
+	window.addEventListener("resize", fit);
+	window.addEventListener("pageshow", fit);
+	document.addEventListener("fullscreenchange", fit);
+	viewport?.addEventListener("resize", fit);
+	viewport?.addEventListener("scroll", fit);
+})();
+</script>
+</body>
 </html>
